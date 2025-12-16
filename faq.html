@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SCSP FAQ - IIT Roorkee</title>
+  <link rel="stylesheet" href="style2.css" />
+  <style>
+    .faq-section {
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+      text-align: left;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #ccc;
+      padding: 15px 0;
+    }
+
+    .faq-question {
+      font-weight: bold;
+      color: #002147;
+      cursor: pointer;
+      position: relative;
+      padding-right: 20px;
+    }
+
+    .faq-question::after {
+      content: '+';
+      position: absolute;
+      right: 0;
+      font-size: 20px;
+    }
+
+    .faq-question.active::after {
+      content: '-';
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 10px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .faq-answer.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <img src="images/iit logo.svg"  width="80px" height="auto" alt="IIT Roorkee Logo" class="iit-logo" />
+      <h1>Indian Institute of Technology Roorkee</h1>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index1.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="register2.html">Register</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+
+  <section class="content">
+    <h2>Frequently Asked Questions - SCSP</h2>
+    <div class="faq-section">
+
+      <div class="faq-item">
+        <div class="faq-question">1. What is SCSP?</div>
+        <div class="faq-answer">
+The Senate Committee for Scholarships and Prizes at IIT Roorkee manages the selection and distribution of scholarships, fellowships, and academic prizes. It ensures fair policies and transparent procedures for awarding student financial aid and recognition..</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">2. Who is eligible for benefits under SCSP?</div>
+        <div class="faq-answer">Students who meet specific academic and financial criteria set by IIT Roorkee are eligible for SCS.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">3. What kind of support is provided under SCSP?</div>
+        <div class="faq-answer">SCSP provides financial support such as scholarships, cash prizes, and tuition fee waivers to meritorious and/or financially needy students.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">4. How can a student apply for SCSP benefits?</div>
+        <div class="faq-answer">Students can apply for SCSP benefits by submitting a Google Form with required documents during the announced application period.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">5. Is there a deadline for applying to SCSP?</div>
+        <div class="faq-answer">Yes, each academic year has specific deadlines. Students are advised to keep an eye on official notifications from the SCSP office or website.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Indian Institute of Technology Roorkee</p>
+  </footer>
+
+  <script>
+    const questions = document.querySelectorAll(".faq-question");
+
+    questions.forEach(question => {
+      question.addEventListener("click", () => {
+        question.classList.toggle("active");
+        const answer = question.nextElementSibling;
+        answer.classList.toggle("show");
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,366 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard - IIT Roorkee</title>
+  <link rel="stylesheet" href="style2.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #002147;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .header-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-center img {
+      height: 60px;
+    }
+
+    
+    .logout-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .logout-button:hover {
+      background-color: #cc0000;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      margin: 0;
+    }
+
+    .student-info {
+      max-width: 800px;
+      margin: 30px auto 20px;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .student-info h2 {
+      color: #002147;
+      margin-bottom: 20px;
+    }
+
+    .student-info p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .form-section {
+      max-width: 800px;
+      margin: 0 auto 60px;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .form-section h2 {
+      color: #002147;
+      margin-bottom: 20px;
+    }
+
+    .form-box {
+      background-color: #f9f9f9;
+      border-left: 4px solid #002147;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+    }
+
+    .form-box h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #002147;
+    }
+
+    .form-box p {
+      margin: 5px 0 0;
+      color: #444;
+    }
+
+    footer {
+      background-color: #002147;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      position: sticky;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+ <!-- Header --> 
+  <header>
+    <div class="header-center">
+      <img src="images/iit logo.svg" alt="IIT Roorkee Logo">
+      <h1>Indian Institute of Technology Roorkee</h1>
+    </div>
+    <button class="logout-button" onclick="logout()">Logout</button>
+  </header>
+
+  <!--- Student Info Section -->
+  <section class="student-info">
+    <h2>Welcome, <span id="studentName"></span></h2>
+    <p><strong>Enrollment:</strong> <span id="studentEnrollment"></span></p>
+    <p><strong>Programme:</strong> <span id="studentProgramme"></span></p>
+    <p><strong>Department:</strong> <span id="studentDepartment"></span></p>
+    <p><strong>State:</strong> <span id="studentState"></span></p>
+    <p><strong>Email:</strong> <span id="studentEmail"></span></p>
+  </section>
+
+    <!--- Available Forms Section  -->
+  <section class="form-section">
+    <h2>📄 Available Scholarship Forms</h2>
+    <div id="formList">
+      <p>Loading forms...</p>
+    </div>
+  </section>
+<!-- Professional Form Section -->
+<div id="formContainerWrapper" style="display: none; max-width: 800px; margin: 30px auto; background: white; padding: 40px 50px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.1);">
+  <h2 style="color: #002147; margin-bottom: 25px;">📝 Fill Scholarship Form</h2>
+  <form id="studentForm" enctype="multipart/form-data">
+    <div id="questionContainer" style="display: flex; flex-direction: column; gap: 20px;"></div>
+   <!---<button type="submit" style="margin-top: 25px; padding: 12px 25px; background-color: #002147; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.3s;">Submit</button> -->
+  </form>
+</div>
+
+
+
+  <!--Footer -->
+  <footer>
+    <p>&copy; 2025 Indian Institute of Technology Roorkee</p>
+  </footer>
+
+  <!--- Script -->
+  <script>
+
+    function logout() {
+      alert("🔒 Logged out successfully.");
+      window.location.href = "index1.html";
+    }
+
+    let CURRENT_FORM_ID = null;
+
+
+    const student = JSON.parse(localStorage.getItem("student"));
+
+    if (!student) {
+      alert("Unauthorized access");
+      window.location.href = "index1.html";
+    } else {
+      document.getElementById("studentName").textContent = student.name;
+      document.getElementById("studentEnrollment").textContent = student.enrollment;
+      document.getElementById("studentProgramme").textContent = student.programme;
+      document.getElementById("studentDepartment").textContent = student.department;
+      document.getElementById("studentState").textContent = student.state;
+      document.getElementById("studentEmail").textContent = student.email;
+    }
+
+    // Load available forms
+    async function fetchForms() {
+      try {
+        const res = await fetch("http://localhost:5000/student/forms");
+        const data = await res.json();
+
+        const formList = document.getElementById("formList");
+        if (data.success && data.forms.length > 0) {
+          formList.innerHTML = data.forms.map(form => `
+            <div class="form-box">
+              <h3>${form.title}</h3>
+              <p>${form.description}</p>
+               <button onclick="applyForm(${form.id})">Apply</button>
+            </div>
+          `).join('');
+        } else {
+          formList.innerHTML = "<p>No forms available at the moment.</p>";
+        }
+      } catch (err) {
+        document.getElementById("formList").innerHTML = "<p>Error loading forms.</p>";
+        console.error("Error fetching forms:", err);
+      }
+    }
+//for form apply
+  async function applyForm(formId) {
+  const studentId = student.id;
+
+  try {
+    const res = await fetch("http://localhost:5000/student/apply-form", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ studentId, formId })
+    });
+
+    const data = await res.json();
+
+    if (res.status === 409) {
+      alert("You have already applied to this form. Loading your responses...");
+      // Even if already applied, still show the form questions
+      loadFormQuestions(formId);
+    } else if (data.success) {
+      alert(data.message);
+      loadFormQuestions(formId); // load form after success
+    } else {
+      alert(data.message || "Something went wrong.");
+    }
+
+  } catch (err) {
+    alert("Server error while applying for the form.");
+    console.error(err);
+  }
+}
+
+
+
+  fetchForms()
+
+//form question
+ // Loads dynamic form questions based on type
+async function loadFormQuestions(formId) {
+  const res = await fetch(`http://localhost:5000/student/form-questions/${formId}`);
+  const data = await res.json();
+  const formContainer = document.getElementById("questionContainer");
+  CURRENT_FORM_ID = formId;
+
+  if (!data.success || data.questions.length === 0) {
+    formContainer.innerHTML = "<p>No questions found for this form.</p>";
+    return;
+  }
+
+  formContainer.innerHTML = data.questions.map(q => {
+    const nameAttr = `q_${q.id}`;
+    let inputHTML = "";
+
+    switch (q.type) {
+      case "file":
+        inputHTML = `
+          <input 
+            type="file" 
+            name="${nameAttr}" 
+            accept=".pdf,.jpg,.jpeg,.png" 
+            required 
+            style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; margin-top: 8px;" />
+        `;
+        break;
+
+           case "radio":
+        const radioOptions = q.options?.split(",") || [];
+        inputHTML = radioOptions.map(opt => `
+          <label style="display: block; margin-top: 6px;">
+            <input type="radio" name="${nameAttr}" value="${opt.trim()}" required />
+            ${opt.trim()}
+          </label>
+        `).join('');
+        break;
+
+      case "checkbox":
+        const checkboxOptions = q.options?.split(",") || [];
+        inputHTML = checkboxOptions.map(opt => `
+          <label style="display: block; margin-top: 6px;">
+            <input type="checkbox" name="${nameAttr}" value="${opt.trim()}" />
+            ${opt.trim()}
+          </label>
+        `).join('');
+        break;
+
+
+
+      case "number":
+        inputHTML = `
+          <input 
+            type="number" 
+            name="${nameAttr}" 
+            required 
+            style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; margin-top: 8px;" />
+        `;
+        break;
+
+      default:
+        inputHTML = `
+          <input 
+            type="text" 
+            name="${nameAttr}" 
+            required 
+            style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; margin-top: 8px;" />
+        `;
+    }
+
+    return `
+      <div style="margin-bottom: 20px;">
+        <label style="font-weight: bold; color: #002147;">${q.question_text}</label>
+        ${inputHTML}
+      </div>
+    `;
+  }).join('') + `
+    <div style="text-align: center; margin-top: 30px;">
+      <button 
+        type="submit" 
+        style="background-color: #002147; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;">
+        Submit
+      </button>
+    </div>
+  `;
+
+  document.getElementById("formContainerWrapper").style.display = "block";
+}
+
+
+// Handle form submission
+document.getElementById("studentForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const formData = new FormData(this);
+  formData.append("studentId", student.id);
+  formData.append("formId", CURRENT_FORM_ID);
+
+  try {
+    const res = await fetch("http://localhost:5000/student/submit-form", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+    alert(data.message);
+    this.reset();
+    document.getElementById("formContainerWrapper").style.display = "none";
+  } catch (error) {
+    alert("Error submitting form.");
+    console.error(error);
+  }
+});
+
+
+  </script>
+
+</body>
+</html> 
+
+

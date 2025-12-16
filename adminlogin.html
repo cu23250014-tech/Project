@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - IIT Roorkee</title>
+  <link rel="stylesheet" href="style2.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #002147;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-center img {
+      height: 60px;
+    }
+
+    .header-center h1 {
+      margin: 0;
+      font-size: 1.8em;
+    }
+
+    .committee-heading {
+      background-color: #eaeaea;
+      text-align: center;
+      font-size: 1.7rem;
+      color: #002147;
+      padding: 10px 0;
+      font-weight: 700;
+    }
+
+    .logout-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .logout-button:hover {
+      background-color: #cc0000;
+    }
+
+    .dashboard-title {
+      text-align: center;
+      font-size: 2rem;
+      margin: 30px 0 10px;
+      color: #002147;
+    }
+
+    .dashboard-container {
+      display: flex;
+      max-width: 1100px;
+      margin: 0 auto;
+      gap: 30px;
+      padding: 20px;
+    }
+
+    .forms-list, .form-creation {
+      flex: 1;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .forms-list h3, .form-creation h3 {
+      color: #002147;
+      margin-bottom: 15px;
+    }
+
+    .form-item {
+      background-color: #f7f9fc;
+      border-left: 4px solid #002147;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 5px;
+    }
+
+    .form-item h4 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+      color: #002147;
+    }
+
+    .form-creation input,
+    .form-creation textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .form-creation button {
+      background-color: #002147;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .form-creation button:hover {
+      background-color: #004080;
+    }
+
+    footer {
+      background-color: #002147;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-center">
+      <img src="images/iit logo.svg" alt="IIT Roorkee Logo" />
+      <h1>Indian Institute of Technology Roorkee</h1>
+    </div>
+    <button class="logout-button" onclick="logout()">Logout</button>
+  </header>
+
+  <div class="committee-heading">
+    Senate Committee for Scholarships and Prizes
+  </div>
+
+  <h2 class="dashboard-title">Admin Dashboard</h2>
+
+  <div class="dashboard-container">
+
+    <!-- Left: Created Forms -->
+    <div class="forms-list">
+      <h3>📋 Created Scholarship Forms</h3>
+      <div id="formsContainer">
+        <p>Loading forms...</p>
+       
+
+      </div>
+    </div>
+
+    <!-- Right: Create New Form -->
+    <div class="form-creation">
+      <h3>📝 Create New Scholarship Form</h3>
+      <form id="formCreationForm">
+        <input type="text" id="title" placeholder="Form Title" required />
+        <textarea id="description" placeholder="Form Description" required></textarea>
+        <button type="submit">Create Form</button>
+      </form>
+
+       <!-- ⬇️ Add your question form here ⬇️ -->
+  <div class="add-question-form">
+    <h3>Add Question to Form</h3>
+    <form id="questionForm">
+      <select id="formIdSelect"></select>
+      <input type="text" id="questionText" placeholder="Enter question" required>
+      <select id="questionType">
+        <option value="text">Text</option>
+        <option value="file">File (PDF/Image)</option>
+         <option value="checkbox">Checkbox</option>
+          <option value="radio">Radio Button</option>
+          <option value="number">Number</option>
+      </select>
+      
+    <input type="text" id="questionOptions" placeholder="Options (comma separated)" style="display:none;">
+      <button type="submit">Add Question</button>
+    </form>
+  </div>
+  <!-- ⬆️ End of add-question section ⬆️ -->
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Indian Institute of Technology Roorkee</p>
+  </footer>
+
+  <script>
+    function logout() {
+      alert("🔒 Logged out successfully.");
+      window.location.href = "index1.html";
+    }
+
+ 
+
+     async function loadForms() {
+  const res = await fetch("http://localhost:5000/admin/forms?" + new Date().getTime());
+  const data = await res.json();
+  const container = document.getElementById("formsContainer");
+
+  if (data.forms && data.forms.length > 0) {
+    container.innerHTML = data.forms.map(form => {
+      // Sanitize strings to avoid breaking HTML/JS
+      const safeTitle = form.title.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      const safeDesc = form.description.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+
+      return `
+        <div class="form-item">
+         <h4>${form.title} ${form.visible ? "(Visible)" : "(Hidden)"} (ID: ${form.id})</h4>
+
+          <p>${form.description}</p>
+          <button onclick="editForm(${form.id}, '${safeTitle}', '${safeDesc}')">✏️ Edit</button>
+          <button onclick="deleteForm(${form.id})">🗑️ Delete</button>
+          <button onclick="toggleVisibility(${form.id}, ${form.visible})">${form.visible ? "🙈 Hide" : "👁️ Show"}</button>
+        </div>
+      `;
+    }).join('');
+  } else {
+    container.innerHTML = "<p>No forms available yet.</p>";
+  }
+}
+     
+async function populateFormDropdown() {
+  const res = await fetch("http://localhost:5000/admin/forms");
+  const data = await res.json();
+  const select = document.getElementById("formIdSelect");
+
+  select.innerHTML = ""; // Clear old options
+  data.forms.forEach(form => {
+    const option = document.createElement("option");
+    option.value = form.id;
+    option.textContent = `${form.title} (ID: ${form.id})`;
+    select.appendChild(option);
+  });
+}
+
+
+
+
+    // Create form handler
+    document.getElementById("formCreationForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const title = document.getElementById("title").value;
+      const description = document.getElementById("description").value;
+
+      const res = await fetch("http://localhost:5000/admin/create-form", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, description, visible: false })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+
+      // Clear form
+      this.reset();
+
+      // Reload forms
+      loadForms();
+    });
+
+    // Load forms on page load
+    loadForms();
+
+  async function deleteForm(formId) {
+    if (confirm("Are you sure you want to delete this form?")) {
+      const res = await fetch(`http://localhost:5000/admin/delete-form/${formId}`, {
+        method: "DELETE"
+      });
+      const data = await res.json();
+      alert(data.message);
+      loadForms(); // refresh
+    }
+  }
+
+  async function editForm(id, oldTitle, oldDesc) {
+    const newTitle = prompt("Edit title:", oldTitle);
+    const newDesc = prompt("Edit description:", oldDesc);
+
+    if (newTitle && newDesc) {
+      const res = await fetch(`http://localhost:5000/admin/update-form/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: newTitle, description: newDesc })
+      });
+      const data = await res.json();
+      alert(data.message);
+      loadForms(); // refresh
+    }
+  }
+
+ async function toggleVisibility(id, currentVisible) {
+  const newVisibility = !currentVisible;
+ // console.log("Toggling form", id, "to visible =", newVisibility);
+
+  const res = await fetch(`http://localhost:5000/admin/toggle-form-visibility/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ visible: newVisibility }) // ✅ should be true or false
+  });
+
+  const data = await res.json();
+  alert(data.message);
+  loadForms();
+}
+
+//form question
+document.getElementById("questionForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  
+  const formId = document.getElementById("formIdSelect").value;
+  const question_text = document.getElementById("questionText").value;
+  const type = document.getElementById("questionType").value;
+  const options = document.getElementById("questionOptions").value;
+
+  const payload = { formId, question_text, type };
+
+  if ((type === 'radio' || type === 'checkbox')) {
+    if (!options.trim()) {
+      alert("Please enter options (comma separated).");
+      return;
+    }
+    payload.options = options;
+  }
+
+  const res = await fetch("http://localhost:5000/admin/add-question", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await res.json();
+  alert(data.message);
+
+  // Reset form and UI
+  this.reset();
+  document.getElementById("questionOptions").style.display = "none";
+  document.getElementById("questionOptions").required = false;
+});
+
+
+
+
+// Load forms and form dropdown
+loadForms().then(populateFormDropdown);
+
+//for options
+document.getElementById('questionType').addEventListener('change', function () {
+  const type = this.value;
+  const optionsInput = document.getElementById('questionOptions');
+  if (type === 'radio' || type === 'checkbox') {
+    optionsInput.style.display = 'inline-block';
+    optionsInput.required = true;
+  } else {
+    optionsInput.style.display = 'none';
+    optionsInput.required = false;
+    optionsInput.value = '';
+  }
+});
+
+
+  </script>
+
+</body>
+</html>

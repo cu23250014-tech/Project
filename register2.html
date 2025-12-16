@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IIT Roorkee - Registeration</title>
+  <link rel="stylesheet" href="style2.css" />
+ 
+  <style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+  }
+
+  header {
+    background-color: #002147;
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .header-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  header img {
+    height: 60px;
+  }
+
+  header h1 {
+    font-size: 1.8em;
+    margin: 0;
+  }
+
+  nav {
+    background-color: #005aa7;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+
+  nav a:hover {
+    background-color: #003f7d;
+    border-radius: 6px;
+  }
+
+  .register-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  .register-section h2 {
+    margin-bottom: 30px;
+    font-size: 2rem;
+    color: #002147;
+  }
+
+  .register-form {
+    width: 100%;
+    max-width: 700px;
+    background-color: white;
+    padding: 35px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .register-form label {
+    display: block;
+    margin-top: 16px;
+    font-weight: 600;
+  }
+
+  .register-form input,
+  .register-form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+
+  .register-form input[type="file"] {
+    padding: 6px;
+  }
+
+  .register-form input[type="submit"] {
+    margin-top: 25px;
+    background-color: #005aa7;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+  }
+
+  .register-form input[type="submit"]:hover {
+    background-color: #003f7d;
+  }
+
+  .summary-box {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 25px 30px;
+    margin: 30px auto;
+    border-radius: 10px;
+    max-width: 650px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  .summary-box h3 {
+    color: green;
+    margin-bottom: 15px;
+  }
+
+  #summaryContent p {
+    margin: 6px 0;
+  }
+
+  footer {
+    background-color: #002147;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    nav {
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .register-form {
+      padding: 25px 20px;
+    }
+
+    header h1 {
+      font-size: 1.4em;
+      text-align: center;
+    }
+  }
+ 
+.login-section {
+  background-color: #ffffff;
+  padding: 25px 20px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+.login-form {
+  width: 100%;
+  max-width: 700px;
+}
+
+
+ h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #002147;
+  font-size: 2em;
+}
+
+
+</style>
+
+  
+</head>
+<body>
+
+  <header>
+    <div class="header-center">
+      <img src="images/iit logo.svg" alt="IIT Roorkee Logo" style="height: 60px;">
+      <h1>Indian Institute of Technology Roorkee</h1>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index1.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="register2.html">Register</a>
+    <a href="https://iitr.ac.in/SCSP/Support/Contact%20Us.html">Contact</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+    <h2>Register</h2>
+  <section class="login-section">
+   
+    <form class="login-form" id="registerForm" method="POST" action="http://localhost:5000/register>
+      <label for="enrollment">Enrollment Number:</label>
+      <input type="text" id="enrollment" name="enrollment" required>
+
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">IIT Email ID:</label>
+      <input type="email" id="email" name="email" required placeholder="xyz@iitr.ac.in" pattern="[a-zA-Z0-9._%+-]+@iitr\.ac\.in$" title="Email must end with @iitr.ac.in">
+
+      <label for="mobile">Mobile Number:</label>
+      <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" required>
+
+      <label for="whatsapp">WhatsApp Number:</label>
+      <input type="tel" id="whatsapp" name="whatsapp" pattern="[0-9]{10}" required>
+
+      <label for="category">Category:</label>
+      <select id="category" name="category" required>
+        <option value="">--Select--</option>
+        <option>GEN/UR</option>
+        <option>OBC</option>
+        <option>SC</option>
+        <option>ST</option>
+        <option>PWD</option>
+        
+      </select>
+
+      <label for="programme">Programme:</label>
+<select id="programme" name="programme" required>
+  <option value="">--Select--</option>
+
+  <optgroup label="UG Courses">
+    <option value="B.Tech">B.Tech</option>
+    <option value="BS-MS">BS-MS</option>
+    <option value="Integrated M.Tech.">Integrated M.Tech.</option>
+    <option value="B.Arch">B.Arch</option>
+  
+  </optgroup>
+
+  <optgroup label="PG Courses">
+    <option value="M.Tech">M.Tech</option>
+    <option value="M.Sc">M.Sc</option>
+    <option value="MBA">MBA</option>
+    <option value="PhD">Master of Architecture</option>
+  </optgroup>
+</select>
+
+
+      <label for="department">Department:</label>
+      <select id="department" name="department" required>
+        <option value="">--Select--</option>
+        <option>Computer Science</option>
+        <option>Electrical Engineering</option>
+        <option>Mechanical Engineering</option>
+        <option>Civil Engineering</option>
+        <option>Electronics and Communication</option>
+        <option>Chemical Engineering</option>
+        <option>Architecture and Planning</option>
+        <option>Metallurgical and Materials Engineering</option>
+      </select>
+
+      <label for="state">State of Domicile:</label>
+      <select id="state" name="state" required>
+        <option value="">--Select--</option>
+        <option>Uttarakhand</option>
+        <option>Uttar Pradesh</option>
+        <option>Maharashtra</option>
+        <option>Punjab</option>
+        <option>Bihar</option>
+        <option>Jharkhand</option>
+        <option>Rajasthan</option>
+        <option>West Bengal</option>
+        <option>Gujarat</option>
+        <option>Karnataka</option>
+        <option>Andhra Pradesh</option>
+        <option>Others</option>
+      </select>
+
+      <label for="account">Bank Account Number:</label>
+      <input type="text" id="account" name="account" required>
+
+      <label for="re_account">Re-enter Account Number:</label>
+      <input type="text" id="re_account" name="re_account" required>
+
+      <label for="bank_name">Bank Name:</label>
+      <input type="text" id="bank_name" name="bank_name" required>
+
+      <label for="ifsc">IFSC Code:</label>
+      <input type="text" id="ifsc" name="ifsc" required>
+
+      <label for="re_ifsc">Re-enter IFSC Code:</label>
+      <input type="text" id="re_ifsc" name="re_ifsc" required>
+
+      <label for="passbook">Upload Passbook (JPEG or PDF):</label>
+      <input type="file" id="passbook" name="passbook" accept=".jpeg,.jpg,.pdf" >
+
+      <label for="password">Create Password:</label>
+      <input type="password" id="password" name="password" required pattern=".{8,}" title="Password must be at least 8 characters" required>
+
+      <input type="submit" value="Register" >
+    </form>
+  </section>
+
+  <section id="summarySection" class="summary-box" style="display: none;">
+    <h3>✅ Registration Successful</h3>
+    <div id="summaryContent"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Indian Institute of Technology Roorkee</p>
+  </footer>
+
+  <script>
+  document.getElementById('registerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const acc = document.getElementById('account').value;
+    const reAcc = document.getElementById('re_account').value;
+    const ifsc = document.getElementById('ifsc').value;
+    const reIfsc = document.getElementById('re_ifsc').value;
+    const email = document.getElementById('email').value;
+
+    if (!email.endsWith("@iitr.ac.in")) {
+      alert("❌ Please use a valid IIT Roorkee email (iitr.ac.in).");
+      return;
+    }
+
+    if (acc !== reAcc) {
+      alert("❌ Account numbers do not match.");
+      return;
+    }
+
+    if (ifsc !== reIfsc) {
+      alert("❌ IFSC codes do not match.");
+      return;
+    }
+
+    const confirmSubmit = confirm("⚠️ Are you sure you want to submit the form?\nPlease ensure all details are correct.");
+    if (!confirmSubmit) {
+      alert("Submission canceled.");
+      return;
+    }
+
+    // ⬇️ Collect all the form data
+    const formData = {
+      enrollment: document.getElementById('enrollment').value,
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      mobile: document.getElementById('mobile').value,
+      whatsapp: document.getElementById('whatsapp').value,
+      category: document.getElementById('category').value,
+      programme: document.getElementById('programme').value,
+      department: document.getElementById('department').value,
+      state: document.getElementById('state').value,
+      account: acc,
+      bank_name: document.getElementById('bank_name').value,
+      ifsc: ifsc,
+      password: document.getElementById('password').value
+    };
+
+    // ⬇️ Send the form data to your Node.js backend
+    fetch('http://localhost:5000/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.message === 'Registered successfully!') {
+        alert("✅ Registration successful!");
+        document.getElementById('registerForm').reset();
+
+        const summaryData = `
+          <p><strong>Name:</strong> ${formData.name}</p>
+          <p><strong>Enrollment No:</strong> ${formData.enrollment}</p>
+          <p><strong>Email:</strong> ${formData.email}</p>
+          <p><strong>Mobile:</strong> ${formData.mobile}</p>
+          <p><strong>WhatsApp:</strong> ${formData.whatsapp}</p>
+          <p><strong>Category:</strong> ${formData.category}</p>
+          <p><strong>Programme:</strong> ${formData.programme}</p>
+          <p><strong>Department:</strong> ${formData.department}</p>
+          <p><strong>State:</strong> ${formData.state}</p>
+          <p><strong>Bank Account:</strong> ${formData.account}</p>
+          <p><strong>Bank Name:</strong> ${formData.bank_name}</p>
+          <p><strong>IFSC Code:</strong> ${formData.ifsc}</p>
+        `;
+        document.getElementById('summaryContent').innerHTML = summaryData;
+        document.getElementById('summarySection').style.display = 'block';
+      } else {
+        alert("⚠️ Something went wrong: " + data.message);
+      }
+    })
+    .catch(error => {
+      console.error('❌ Error:', error);
+      alert("❌ Failed to submit. Check your backend server.");
+    });
+  });
+</script>
+
+
+</body>
+</html>

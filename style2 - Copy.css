@@ -1,0 +1,152 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background-color: #002147;
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.iit-logo {
+  width: 80px;
+  height: auto;
+}
+nav {
+  background-color: #005aa7;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+  gap: 70px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+}
+
+nav a:hover {
+  background-color: #003f7d;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #e8f0fe;
+  padding: 30px;
+  flex-wrap: wrap;
+  
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-left img {
+  max-width: 500px;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.hero-left h1 {
+  font-size: 2em;
+  color: #002147;
+  margin: 0;
+}
+
+.login-wrapper {
+  max-width: 300px;
+  margin-right: 300px;
+}
+
+.login-form {
+  width: 100%;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: left;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  color: black;
+  
+}
+
+.login-form h2 {
+  margin-top: 0;
+  font-size: 1.2em;
+  color: #002147;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.login-form input[type="submit"] {
+  width: 100%;
+  background-color: #005aa7;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.login-form input[type="submit"]:hover {
+  background-color: #003f7d;
+}
+
+.login-links {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.login-links a {
+  color: #005aa7;
+  text-decoration: none;
+  font-size: 0.9em;
+  display: block;
+  margin-top: 5px;
+}
+
+.login-links a:hover {
+  text-decoration: underline;
+}
+
+.content {
+  padding: 30px;
+  text-align: center;
+}
+
+footer {
+  background-color: #002147;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 20px;
+}
+
+
